@@ -42,13 +42,13 @@ applications by risk, not just predict the majority class.
   the thousands or tens when the physical meaning is a ratio or share).
   These are clipped at the 99.5th percentile and log-transformed.
 
-![Late payments vs default rate](../figures/05_default_by_late90.png)
+![Late payments vs default rate](/figures/05_default_by_late90.png)
 
 - The strongest risk signal is late payment history: default rate rises
   almost monotonically with the number of 90+ day delinquencies (see plot
   above).
 
-![Correlations](../figures/04_corr_heatmap.png)
+![Correlations](/figures/04_corr_heatmap.png)
 
 - There is no obvious multicollinear "duplication" among the three types of
   late payment features — they provide different information, so the
@@ -69,7 +69,7 @@ Result: 23 features instead of the original 10, with no missing values left afte
 
 ## 4. Baseline: logistic regression
 
-![ROC/PR curves LogReg](../figures/07_logreg_curves.png)
+![ROC/PR curves LogReg](/figures/07_logreg_curves.png)
 
 | Metric | Value |
 |---|---|
@@ -82,7 +82,7 @@ The model coefficients are interpretable and align with intuition
 (risk rises with the number of late payments and `RevolvingUtilization`, and
 falls with age and income):
 
-![LogReg coefficients](../figures/06_logreg_coefs.png)
+![LogReg coefficients](/figures/06_logreg_coefs.png)
 
 ## 5. Model comparison
 
@@ -96,8 +96,8 @@ trained on the same train/test splits and features as the baseline.
 | Gradient Boosting (XGBoost) | 0.793 | 0.314 | 0.163 | 3.3 sec |
 | KNN (k=35) | 0.755 | 0.272 | **0.059** | 4.9 sec |
 
-![ROC comparison](../figures/08_roc_comparison.png)
-![Calibration](../figures/09_calibration.png)
+![ROC comparison](/figures/08_roc_comparison.png)
+![Calibration](/figures/09_calibration.png)
 
 **Observation:** on this dataset, tree-based models did not beat linear
 regression by ROC-AUC — the difference is within 0.5 percentage points,
@@ -116,7 +116,7 @@ The most important features in XGBoost are late payments,
 `RevolvingUtilization`, and age, which agrees with logistic regression
 coefficients:
 
-![Feature importance XGBoost](../figures/10_xgb_feature_importance.png)
+![Feature importance XGBoost](/figures/10_xgb_feature_importance.png)
 
 ## 6. Business threshold analysis
 
@@ -125,7 +125,7 @@ approved loan is 1500 monetary units, and the loss from one default is
 12000 monetary units (a typical credit scoring ratio of roughly 1:8,
 since the cost of a false negative is much higher than a false positive).
 
-![Profit vs threshold](../figures/11_profit_vs_threshold.png)
+![Profit vs threshold](/figures/11_profit_vs_threshold.png)
 
 Under these assumptions, the optimal cutoff threshold is **not 0.5** but
 about **0.59–0.60** for default probability: it is more profitable for the
@@ -142,7 +142,7 @@ This simulates a 50/50 traffic split on the test sample. To keep the
 comparison fair, both models approve **the same share of applications
 (90%)** — otherwise one could "win" simply by being more conservative.
 
-![A/B result](../figures/12_ab_test_result.png)
+![A/B result](/figures/12_ab_test_result.png)
 
 | | Group A (LogReg) | Group B (XGBoost) |
 |---|---|---|
