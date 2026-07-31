@@ -24,7 +24,7 @@ applications by risk, not just predict the majority class.
 
 ## 2. EDA — key findings
 
-![Class imbalance](../figures/01_target_balance.png)
+![Class imbalance](/figures/01_target_balance.png)
 
 - The target variable is highly imbalanced: **default ~7%** of the sample.
   This immediately drives modeling requirements: `class_weight="balanced"`,
