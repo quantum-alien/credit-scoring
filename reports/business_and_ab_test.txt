@@ -1,0 +1,27 @@
+Candidate model: Gradient Boosting (XGBoost)
+  Optimal threshold: 0.603
+  Expected profit: 25,539,000
+  Approval rate: 84.41%
+  Default rate among approved: 3.64%
+
+Baseline: LogReg
+  Optimal threshold: 0.590
+  Expected profit: 25,599,000
+  Approval rate: 82.84%
+  Default rate among approved: 3.48%
+
+=== A/B test: LogReg (A, group 15055 users) vs Gradient Boosting (XGBoost) (B, group 14945 users) ===
+Approval rate fixed at: 90%
+
+Group A (LogReg):
+  Approved: 13549
+  Defaults among approved: 601 (4.44%)
+  Profit (units): 12,210,000
+
+Group B (XGBoost):
+  Approved: 13450
+  Defaults among approved: 567 (4.22%)
+  Profit (units): 12,520,500
+
+Z statistic: 0.889, p-value: 0.3740
+Conclusion: the difference in default rate between groups is NOT statistically significant (p>=0.05) — with this sample size, we cannot confidently say that one model is better than the other.

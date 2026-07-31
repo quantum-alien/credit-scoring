@@ -1,0 +1,17 @@
+CV ROC-AUC (5-fold): 0.7947 +/- 0.0028
+Test ROC-AUC: 0.7999
+Test PR-AUC:  0.3259
+Brier score:  0.1716
+
+              precision    recall  f1-score   support
+
+           0      0.969     0.806     0.880     27863
+           1      0.207     0.660     0.315      2137
+
+    accuracy                          0.795     30000
+   macro avg      0.588     0.733     0.597     30000
+weighted avg      0.914     0.795     0.839     30000
+
+Confusion matrix:
+[[22445  5418]
+ [  726  1411]]
